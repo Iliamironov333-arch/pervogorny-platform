@@ -105,3 +105,7 @@ button:active{transform:scale(.97)}
 
 .league.current-league{border-color:#8396c7;box-shadow:0 0 0 3px #7188c51c,0 12px 25px #344d8b12;scroll-margin-top:100px}
 .league.current-league h3{background:#edf1fb;color:#344d8b}
+
+header .top-right{margin-right:auto;margin-left:12px}
+header .crumb{margin-left:auto}
+@media(max-width:720px){header .top-right{margin-left:7px;gap:5px}header .crumb{margin-left:5px;font-size:8px}}

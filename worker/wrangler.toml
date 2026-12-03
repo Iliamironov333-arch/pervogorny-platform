@@ -1,0 +1,9 @@
+name = "pervogorny-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pervogorny-database"
+database_id = "db460f15-4bcb-4748-b39b-f0ed69543efd"

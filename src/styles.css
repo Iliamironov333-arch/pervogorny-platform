@@ -109,3 +109,28 @@ button:active{transform:scale(.97)}
 header .top-right{margin-right:auto;margin-left:12px}
 header .crumb{margin-left:auto}
 @media(max-width:720px){header .top-right{margin-left:7px;gap:5px}header .crumb{margin-left:5px;font-size:8px}}
+
+/* Subscription cards: three clear portrait panels */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+.plans .subscription-card{min-width:0;min-height:570px;height:100%;padding:21px 19px;display:flex;flex-direction:column;gap:12px;border:1px solid #e4e9f3;border-radius:17px;background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);box-shadow:0 8px 24px #263e7609}
+.subscription-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.subscription-card-top>small{font-size:9px;letter-spacing:.13em;color:#8792a8;font-weight:800}
+.subscription-mark{font-size:9px;letter-spacing:.08em;font-weight:800;color:#52699f;background:#edf1fb;border-radius:7px;padding:6px 8px}
+.subscription-card h2{font-size:19px;line-height:1.2;margin:2px 0;color:#263653}
+.subscription-card h3{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#52699f;margin:6px 0 0}
+.subscription-card>p{font-size:10px;line-height:1.6;color:#78849a;margin:0}
+.subscription-card ul{display:flex;flex-direction:column;grid-template-columns:none;gap:9px;margin:0;padding-left:17px}
+.subscription-card li{font-size:10px;line-height:1.5;color:#596780}
+.subscription-reward{margin-top:auto;display:flex;flex-direction:column;gap:7px;border-top:1px solid #e9edf5;padding:13px 0 0}
+.subscription-reward>small:first-child{font-size:8px;letter-spacing:.12em;color:#8b96aa;font-weight:800}
+.subscription-reward b{font-size:13px;line-height:1.45;color:#354f8b}
+.subscription-reward small:last-child{font-size:9px;color:#929bad}
+.subscription-costs{border-top:1px solid #e9edf5;padding-top:11px}
+.subscription-cost-list{display:flex;flex-direction:column;gap:0;margin-top:7px}
+.subscription-cost{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid #eff2f7;font-size:9px;line-height:1.35;color:#69758c}
+.subscription-cost b{white-space:nowrap;color:#52699f;font-size:9px}
+.subscription-card>.primary{align-self:stretch;width:100%;margin-top:5px}
+.agent-panel{padding:18px}
+.agent-chat{min-height:360px;max-height:calc(100vh - 270px);margin-top:0}
+@media(max-width:980px){.plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}.plans .subscription-card{min-height:0}.subscription-card ul{display:flex}}
+@media(max-width:720px){.plans{grid-template-columns:1fr}.agent-chat{min-height:300px;max-height:55vh}}

@@ -69,13 +69,14 @@ INSERT OR IGNORE INTO titles(id,name,description,active,sort_order) VALUES
 INSERT OR IGNORE INTO professions(id,name,description,active,sort_order) VALUES
  ('profession-guard','Охранник','Охрана и безопасность',1,1),
  ('profession-builder','Строитель','Строительство и обслуживание объектов',1,2),
+ ('profession-guard-builder','Охранник / строитель','Охрана, строительство и обслуживание объектов',1,4),
  ('profession-secretary','Секретарь','Организационная и административная работа',1,3);
 INSERT OR IGNORE INTO employees(id,full_name,profession_id,status,joined_at) VALUES
- ('emp-stepa','Стёпа','profession-guard','active',CURRENT_TIMESTAMP),
+ ('emp-stepa','Стёпа','profession-guard-builder','active',CURRENT_TIMESTAMP),
  ('emp-leo','Лео',NULL,'active',CURRENT_TIMESTAMP),
  ('emp-katya','Катя','profession-secretary','active',CURRENT_TIMESTAMP),
  ('emp-andrey','Андрей','profession-guard','active',CURRENT_TIMESTAMP);
-UPDATE employees SET profession_id='profession-builder' WHERE id='emp-stepa' AND profession_id IS NULL;
+INSERT OR IGNORE INTO employee_balances(employee_id,cups,percent,emeralds) SELECT id,0,0,0 FROM employees WHERE user_id=(SELECT id FROM users WHERE role_id='role-owner' LIMIT 1);
 INSERT OR IGNORE INTO employee_balances(employee_id,cups,percent,emeralds) VALUES
  ('emp-stepa',3800,283,0),('emp-leo',230,0,0),('emp-katya',3500,342,0),('emp-andrey',2600,53,0);
 INSERT OR IGNORE INTO rank_assignments(id,employee_id,title_id) VALUES

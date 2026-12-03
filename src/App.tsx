@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from "react";
 import {Award,BriefcaseBusiness,Building2,ChevronRight,ClipboardList,FileText,Gamepad2,Gem,House,Menu,Search,Settings,Shield,Trophy,Wallet,Bot,LogOut,LockKeyhole,Plus,ChartNoAxesCombined} from "lucide-react";
-const API="https://pervogorny-api.iliamironov333.workers.dev";
+const API="";
 type Page="Главное меню"|"Задания"|"Зарплата"|"Штрафы"|"Профессии"|"Ранги и лиги"|"Подписки"|"Законы"|"Первогорный Games"|"Agent"|"Админ-панель";
 const nav:{label:Page;icon:any}[]=[{label:"Главное меню",icon:House},{label:"Задания",icon:ClipboardList},{label:"Зарплата",icon:Wallet},{label:"Штрафы",icon:Shield},{label:"Профессии",icon:BriefcaseBusiness},{label:"Ранги и лиги",icon:Trophy},{label:"Подписки",icon:Gem},{label:"Законы",icon:FileText},{label:"Первогорный Games",icon:Gamepad2},{label:"Agent",icon:Bot}];
 const fmt=(n:any)=>Number(n||0).toLocaleString("ru-RU");

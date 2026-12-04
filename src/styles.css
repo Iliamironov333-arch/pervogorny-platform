@@ -196,3 +196,18 @@ main>header>.top-right .user{display:flex;align-items:center;white-space:nowrap;
 .hero-dots button.on{width:26px}
 @media(max-width:720px){main>header{padding-right:10px}main>header>.top-right{right:10px;gap:7px;max-width:calc(100% - 62px)}main>header>.top-right .balances{gap:7px;padding-right:7px}main>header>.top-right .balances span{font-size:9px}main>header>.top-right .user{padding:7px 8px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.hero>div:first-child{animation:none}}
+
+/* Homepage hero: keep the emblem clear of the welcome copy */
+.hero{position:relative;isolation:isolate}
+.hero>div:first-child{position:relative;z-index:3;width:min(62%,680px);max-width:62%;min-width:0}
+.hero h2,.hero p{max-width:100%;overflow-wrap:normal}
+.hero-symbol{right:2.5%;width:220px;height:82%;opacity:.48;z-index:1;pointer-events:none}
+.seal{width:116px;height:116px}
+.hero-dots{z-index:4}
+/* Cross-fade and gently glide each slide instead of snapping */
+.hero>div:first-child{animation:heroSlowTransition 1.35s cubic-bezier(.22,.65,.25,1) both}
+@keyframes heroSlowTransition{0%{opacity:0;transform:translateX(22px)}35%{opacity:.35}100%{opacity:1;transform:translateX(0)}}
+.hero-dots button{transition:all .75s cubic-bezier(.22,.65,.25,1)}
+@media(max-width:900px){.hero>div:first-child{width:72%;max-width:72%}.hero-symbol{right:-2%;opacity:.28;width:190px}}
+@media(max-width:720px){.hero>div:first-child{width:100%;max-width:100%;padding-right:10px}.hero-symbol{right:-95px;opacity:.14}.hero h2{max-width:100%;font-size:26px}}
+@media(prefers-reduced-motion:reduce){.hero>div:first-child{animation:none}}

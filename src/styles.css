@@ -140,3 +140,44 @@ header .crumb{margin-left:auto}
 .salary-info>small{font-size:9px;letter-spacing:.13em;color:#8792a8;font-weight:800}.salary-info p{font-size:11px;line-height:1.65;color:#69758c;max-width:760px}.salary-note{margin-top:15px;padding:13px 15px;border-radius:10px;background:#f2f4f9;color:#64718a;font-size:10px;font-weight:600}
 .league-group{margin:18px 0 10px;padding:12px 14px;border-radius:11px;background:#edf1fb;color:#40578f;font-size:12px;font-weight:800;letter-spacing:.02em}
 .league-group small{display:block;font-size:9px;font-weight:500;color:#8390aa;margin-top:4px}
+
+/* Unified navigation and header */
+.brand .plain{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menu-toggle{order:0;flex:0 0 38px}
+.top-right{order:1;margin-left:auto;justify-content:flex-end;align-items:center}
+.crumb{display:none!important}
+/* Neat, consistent league cards */
+.league-group{margin:22px 0 10px;padding:13px 16px;border:1px solid #e1e7f4;border-radius:12px;background:linear-gradient(100deg,#eef2fc,#f8f9fd);font-size:12px;font-weight:800;color:#3b518c}
+.league{display:block;width:100%;box-sizing:border-box;margin:0 0 9px;border:1px solid #e6eaf2;border-radius:12px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.league:hover{border-color:#cbd5ec;box-shadow:0 7px 18px #293e7110;transform:translateY(-1px)}
+.league h3{margin:0;padding:13px 16px;background:#fff;border-bottom:1px solid #edf0f5;font-size:12px;line-height:1.4;color:#344b83}
+.league article{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border:0;margin:0;font-size:10px;line-height:1.5}
+.league article span{color:#7d899f}
+.league article b{white-space:nowrap;color:#405991;font-size:11px;font-weight:800}
+.league .league-description{display:block;padding:0 16px 12px;color:#8a95a8;font-size:9px}
+.league.current-league{border:2px solid #657db9;box-shadow:0 6px 20px #354d8b15}
+.league.current-league h3:after{content:"ВАША ЛИГА";float:right;color:#5570ae;font-size:8px;letter-spacing:.08em}
+/* Profession cards as aligned, actionable tiles */
+.profession-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.profession-card{min-width:0;min-height:220px;box-sizing:border-box;padding:20px;gap:11px;border-radius:16px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.profession-card:hover{transform:translateY(-3px);border-color:#d6def0;box-shadow:0 12px 26px #263e7614}
+.profession-card p{font-size:10px;line-height:1.65;color:#7a879d;min-height:48px}
+.profession-card .primary{width:100%;justify-content:center}
+.profession-banner{border:1px solid #e5eaf4;border-radius:15px;padding:17px 19px;margin-bottom:16px;background:linear-gradient(105deg,#f7f8fd,#fff)}
+/* Salary history */
+.transaction-row{align-items:center;gap:16px}
+.transaction-row>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.transaction-row>div b{font-size:11px;color:#46536d}
+.transaction-row>div small{font-size:9px;color:#929db0}
+.transaction-row>strong{margin-left:auto;white-space:nowrap;font-size:12px}
+.transaction-row .positive{color:#278566}
+.transaction-row .negative{color:#bd5e6a}
+/* Consistent motion, respecting reduced-motion preferences */
+.nav,.primary,.secondary,.link,.show-me,.stat,.rank-banner,.news-arrow,.user,.menu-toggle{transition:transform .18s ease,background-color .2s ease,box-shadow .2s ease,border-color .2s ease,opacity .2s ease}
+button:active{transform:scale(.97)}
+.content{animation:pageArrive .32s cubic-bezier(.2,.7,.25,1) both}
+@keyframes pageArrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:980px){.profession-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.profession-grid{grid-template-columns:1fr}header{padding:0 12px}.top-right{gap:7px}.balances{gap:6px}.league article{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
